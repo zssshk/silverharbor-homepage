@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Silver Harbor — 个人项目站">
+<title>Silver Harbor</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg-light: #f7f8f9;
+    --bg-dark: #101418;
+    --text-light: #17202a;
+    --text-dark: #e8edf1;
+    --muted-light: #5b6b7a;
+    --muted-dark: #9fb0bf;
+    --accent-light: #256d85;
+    --accent-dark: #7fc4d8;
+    --bg: var(--bg-light);
+    --text: var(--text-light);
+    --muted: var(--muted-light);
+    --accent: var(--accent-light);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: var(--bg-dark);
+      --text: var(--text-dark);
+      --muted: var(--muted-dark);
+      --accent: var(--accent-dark);
+    }
+  }
+  @supports (color: light-dark(white, black)) {
+    :root {
+      --bg: light-dark(var(--bg-light), var(--bg-dark));
+      --text: light-dark(var(--text-light), var(--text-dark));
+      --muted: light-dark(var(--muted-light), var(--muted-dark));
+      --accent: light-dark(var(--accent-light), var(--accent-dark));
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.7;
+  }
+  main {
+    flex: 1;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    padding: clamp(2rem, 8vw, 5rem) 1.25rem;
+  }
+  .mark { font-size: clamp(2.5rem, 8vw, 4rem); line-height: 1; margin: 0 0 1rem; }
+  h1 {
+    margin: 0;
+    font-size: clamp(2rem, 6vw, 3.25rem);
+    letter-spacing: .04em;
+    font-weight: 650;
+  }
+  .tagline { margin: .75rem 0 0; color: var(--muted); font-size: clamp(1rem, 2.5vw, 1.125rem); }
+  .intro { margin: 2rem auto 0; max-width: 34rem; color: var(--muted); }
+  footer {
+    padding: 1.5rem 1.25rem 2rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: .875rem;
+  }
+  a { color: var(--accent); text-underline-offset: .2em; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="mark" aria-hidden="true">⚓</p>
+  <h1>Silver Harbor</h1>
+  <p class="tagline">银港 · 个人项目站</p>
+  <p class="intro">这里是我的个人项目主页，一些自己动手做的小工具与实验会陆续停靠在这里。</p>
+</main>
+<footer>
+  <p>© 2026 Silver Harbor · <a href="https://simafri.com">Hosted by Simafri</a></p>
+</footer>
+</body>
+</html>
